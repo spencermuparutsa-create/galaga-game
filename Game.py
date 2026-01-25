@@ -35,7 +35,7 @@ def draw():
         b.draw()
     if gameover == True:
         gO()
-        screen.draw.text("Your score is " + str(score), (400,300), color = "white", fontsize = 100) 
+        screen.draw.text("You Won! \n Your score is " + str(score), (400,300), color = "white", fontsize = 70) 
     if time == True:
         timer()
         
@@ -97,15 +97,17 @@ def gO():
     gameover = True
     screen.fill("blue")
     screen.draw.text("Game Over", (300,600), color = "white")
+    clock.unschedule(timer)
 
 
 def timer():
     global time
     time = True
-    screen.fill("blue")
-    screen.draw.text("Times Up!", (200,600), color = "white")
+    screen.fill("purple")
+    screen.draw.text("Times Up!", (600,300), color = "white", fontsize = 100)
 
-clock.schedule(timer, 15.0)
+if gameover == False:
+    clock.schedule(timer, 15.9)
 
 
 
