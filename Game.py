@@ -107,7 +107,7 @@ def timer():
     screen.draw.text("Times Up!", (600,300), color = "white", fontsize = 100)
 
 if gameover == False:
-    clock.schedule(timer, 15.9)
+    clock.schedule(timer, 15.0)
 
 
 
